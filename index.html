@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patcher · Portfolio</title>
+<meta name="description" content="Portfolio de Patcher: sistemas de gestión, turnos online, apps web y landing pages para negocios reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --bg-2: #10141a;
+    --card: #131820;
+    --line: #222a35;
+    --text: #e6ebf2;
+    --muted: #8b96a8;
+    --accent: #5eead4;
+    --accent-2: #a78bfa;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: .25;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 65%);
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  .mono { font-family: var(--mono); }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 75%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 500; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  header.nav nav { display: flex; gap: 28px; }
+  header.nav nav a { font-family: var(--mono); font-size: 14px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  header.nav nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 110px 0 80px; }
+  .tag { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+  .hero h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1.02; margin: 18px 0 24px; letter-spacing: -0.03em; font-weight: 700; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
+    font-family: var(--mono); font-size: 14px; text-decoration: none; border: 1px solid var(--line);
+    transition: transform .15s, border-color .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #04201b; border-color: var(--accent); font-weight: 500; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 72px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .stat { background: var(--bg-2); padding: 22px 24px; }
+  .stat b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .stat span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 70px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 44px; }
+  .sec-head h2 { font-size: clamp(30px, 4vw, 42px); margin: 0; letter-spacing: -0.02em; }
+  .sec-head .tag { white-space: nowrap; }
+  .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+
+  /* Project */
+  .project {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center;
+    padding: 40px; margin-bottom: 36px; border: 1px solid var(--line); border-radius: 20px;
+    background: linear-gradient(180deg, var(--card), var(--bg-2));
+  }
+  .project:nth-of-type(even) .shots { order: 2; }
+  .project h3 { font-size: 32px; margin: 8px 0 6px; letter-spacing: -0.02em; line-height: 1.15; }
+  .project .kind { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .project .client { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .project p { margin: 0 0 16px; }
+  .project ul { margin: 0 0 22px; padding: 0; list-style: none; }
+  .project li { position: relative; padding-left: 22px; margin-bottom: 8px; color: #c9d1dd; font-size: 16px; }
+  .project li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .status.wip i { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .links .btn { padding: 9px 14px; font-size: 13px; }
+
+  /* Screenshots */
+  .shots { position: relative; min-height: 320px; }
+  .shot {
+    display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -20px #000c; cursor: zoom-in; transition: transform .3s;
+  }
+  .shot:hover { transform: translateY(-4px); }
+  .shots .phone {
+    position: absolute; width: 30%; right: -14px; bottom: -28px; border-radius: 18px;
+    border: 4px solid #1d2430;
+  }
+  .shots.solo-phone { display: flex; justify-content: center; gap: 20px; }
+  .shots.solo-phone .shot { width: 46%; border-radius: 22px; border: 4px solid #1d2430; }
+  .browser-bar { display: flex; gap: 6px; padding: 10px 12px; background: #1a212b; border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: #2e3847; }
+  .browser-bar + .shot { border-radius: 0 0 12px 12px; }
+
+  /* Thesis */
+  .thesis {
+    border: 1px dashed #3a4656; border-radius: 20px; padding: 40px;
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; background: var(--bg-2);
+  }
+  .thesis-project { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .thesis h3 { font-size: 30px; margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .chapters { font-family: var(--mono); font-size: 14px; margin: 0; padding: 0; list-style: none; }
+  .chapters li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .chapters li b { color: var(--accent); font-weight: 500; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--bg-2); }
+  .step .n { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+  .step h4 { margin: 10px 0 8px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 100px 0 120px; }
+  .contact h2 { font-size: clamp(36px, 6vw, 64px); margin: 14px 0 18px; letter-spacing: -0.03em; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 34px; }
+  .contact .btns { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: #000d; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 10px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .project, .thesis { grid-template-columns: 1fr; padding: 26px; gap: 36px; }
+    .project:nth-of-type(even) .shots { order: 0; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    header.nav nav { display: none; }
+    .shots .phone { right: -6px; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding-top: 70px; }
+    .project h3 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio">~/<span>patcher</span></a>
+    <nav>
+      <a href="#tesis">tesis</a>
+      <a href="#proyectos">proyectos</a>
+      <a href="#proceso">cómo trabajo</a>
+      <a href="#contacto">contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="tag">// Hola, soy Patcher</div>
+      <h1>Software a medida para <em>negocios reales</em>.</h1>
+      <p class="lead">Técnico Universitario en Programación, recibido en la UTN. Hago sistemas de gestión, reservas online, apps web y landing pages: desde el pedido del cliente hasta que queda funcionando.</p>
+      <div class="btns">
+        <a class="btn primary" href="#tesis">Ver proyectos ↓</a>
+        <a class="btn" href="https://github.com/Patcherr" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="#contacto">Contacto</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>proyectos terminados</span></div>
+        <div class="stat"><b>1.227</b><span>tests automáticos</span></div>
+        <div class="stat"><b>98,5%</b><span>cobertura en la tesis</span></div>
+        <div class="stat"><b>100%</b><span>documentado por etapas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tesis">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">01.</span><h2>Proyecto final</h2></div>
+      <article class="project thesis-project reveal">
+        <div class="shots">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img class="shot" src="assets/img/farma-home.jpg" alt="Página de inicio de FarmaLibre con carrusel y categorías" loading="lazy">
+          <img class="shot phone" src="assets/img/farma-home-mobile.jpg" alt="FarmaLibre en el celular" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">Proyecto final · Tecnicatura Universitaria en Programación (UTN)</span>
+          <h3>FarmaLibre: e-commerce para una farmacia</h3>
+          <p class="client">Medicamentos de venta libre, con pago online por Mercado Pago.</p>
+          <p>Una farmacia necesita vender su catálogo online, cobrar sin manejar datos de tarjetas, mantener el stock correcto cuando varias personas compran a la vez y dejar los pedidos en manos de su personal. FarmaLibre resuelve todo el proceso de compra: del carrito hasta que el pedido se actualiza según el resultado del pago.</p>
+          <ul>
+            <li>Catálogo con búsqueda y filtros, carrito y checkout con retiro en la farmacia o envío a domicilio.</li>
+            <li>Pagos con Mercado Pago Checkout Pro: el pago se confirma solo con la API, por webhooks firmados, y una misma notificación nunca se procesa dos veces.</li>
+            <li>El stock se reserva al confirmar el pedido y se libera solo si el pago vence.</li>
+            <li>Panel de gestión con roles de mínimo privilegio (catálogo y pedidos) y panel de reportes con gráficos y exportación CSV.</li>
+            <li>199 requisitos, todos implementados y cubiertos por tests, y una auditoría de seguridad propia sin hallazgos críticos.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python 3.14</span><span class="chip">Django 5.2 LTS</span><span class="chip">SQLite</span><span class="chip">Bootstrap 5</span><span class="chip">Chart.js</span><span class="chip">Mercado Pago</span><span class="chip">Scrum</span><span class="chip">943 tests · 98,5 % cobertura</span>
+          </div>
+          <span class="status"><i></i>Tesis aprobada · Técnico recibido</span>
+          <div class="links">
+            <a class="btn" href="assets/img/farma-graficos.jpg" data-lightbox>Ver panel de reportes</a>
+            <a class="btn" href="assets/img/farma-catalogo.jpg" data-lightbox>Ver catálogo</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">02.</span><h2>Más proyectos</h2></div>
+
+      <!-- Polimax -->
+      <article class="project reveal">
+        <div class="shots">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img class="shot" src="assets/img/polimax-reportes.jpg" alt="Panel de reportes de Polimax con tarjetas de ventas y gráfico de ventas por día" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">Sistema de gestión · Django</span>
+          <h3>Polimax: stock, ventas y reportes</h3>
+          <p class="client">Para una papelera de un solo local con pocos usuarios.</p>
+          <p>Sistema web completo para reemplazar las planillas: carga ágil de ventas con lector de código de barras, stock que nunca se toca sin dejar un movimiento registrado y un panel de reportes para el dueño.</p>
+          <ul>
+            <li>Roles Administrador y Vendedor: el vendedor no ve costos ni márgenes.</li>
+            <li>Panel con ventas por día, por categoría, top 10, medios de pago y rentabilidad, con exportación a Excel, CSV y PDF.</li>
+            <li>Importación de productos desde CSV/Excel con validación y errores por fila.</li>
+            <li>Alertas de stock bajo y sin movimiento, compras que actualizan el costo y comprobante imprimible.</li>
+            <li>Funciona sin internet y se puede mostrar en el celular del cliente con un script de demo.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Django</span><span class="chip">SQLite → PostgreSQL</span><span class="chip">Bootstrap 5</span><span class="chip">Chart.js</span><span class="chip">124 tests · 95 % cobertura</span>
+          </div>
+          <span class="status"><i></i>Terminado · 8 de 8 etapas + 2 mejoras</span>
+          <div class="links">
+            <a class="btn" href="assets/img/polimax-venta.jpg" data-lightbox>Ver pantalla de venta</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Peluquería -->
+      <article class="project reveal">
+        <div class="shots">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img class="shot" src="assets/img/pelu-inicio.jpg" alt="Página de inicio de Peluquería Galé con precio del corte y horarios" loading="lazy">
+          <img class="shot phone" src="assets/img/pelu-reserva.jpg" alt="Flujo de reserva de turno en el celular" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">Turnos online · Django</span>
+          <h3>Peluquería Galé: reserva de turnos</h3>
+          <p class="client">Peluquería y barbería con un peluquero y un servicio.</p>
+          <p>Los clientes reservan su corte en tres pasos, sin crear cuenta, y reciben un enlace único para ver o cancelar el turno. El peluquero maneja toda su agenda desde un panel privado, sin tocar código.</p>
+          <ul>
+            <li>Disponibilidad calculada en el momento: tramos por día, bloqueos, turnos extra y duraciones a medida.</li>
+            <li>Sin dobles reservas: el servidor valida la superposición aunque dos personas reserven a la vez.</li>
+            <li>Enlace de gestión seguro: token aleatorio, solo el hash en la base y cancelación únicamente por POST.</li>
+            <li>Cada turno guarda el precio del momento; límite de intentos de login y guía de publicación.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Django 5.2</span><span class="chip">SQLite (WAL)</span><span class="chip">Bootstrap 5</span><span class="chip">JS vanilla</span><span class="chip">160 tests</span>
+          </div>
+          <span class="status"><i></i>Terminado · 8 etapas + 3 mejoras</span>
+          <div class="links">
+            <a class="btn" href="https://github.com/Patcherr/Peluqueria-Turnos" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- App Despensa -->
+      <article class="project reveal">
+        <div class="shots solo-phone">
+          <img class="shot" src="assets/img/despensa-lista.jpg" alt="Lista de compras de App Despensa agrupada por sección del súper" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">PWA · JavaScript</span>
+          <h3>App Despensa: la compra del súper</h3>
+          <p class="client">App personal, instalada en el iPhone y usada en compras reales.</p>
+          <p>Lista de compras que se ordena sola por sección del súper, inventario de la casa (Heladera, Freezer y Alacena) y dictado por voz: "se terminó la yerba y agregá leche y fideos".</p>
+          <ul>
+            <li>Categorías automáticas con diccionario de palabras clave; lo tachado no se mueve de lugar.</li>
+            <li>"Terminé la compra" pasa lo comprado a En casa y "Se terminó" lo devuelve a la lista.</li>
+            <li>Intérprete de frases propio: varias acciones por frase, cantidades en palabras ("medio kilo"), con vista previa y Deshacer.</li>
+            <li>Funciona sin internet con service worker; resolví un problema de caché de GitHub Pages que trababa las actualizaciones.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">JavaScript</span><span class="chip">PWA</span><span class="chip">Service Worker</span><span class="chip">localStorage</span><span class="chip">GitHub Pages</span>
+          </div>
+          <span class="status"><i></i>Publicada · Etapas 1 a 3</span>
+          <div class="links">
+            <a class="btn primary" href="https://patcherr.github.io/app-despensa/" target="_blank" rel="noopener">Abrir la app ↗</a>
+            <a class="btn" href="https://github.com/Patcherr/app-despensa" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cameli -->
+      <article class="project reveal">
+        <div class="shots">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img class="shot" src="assets/img/cameli-hero.jpg" alt="Landing page de Librería Cameli con post-its y botón de WhatsApp" loading="lazy">
+          <img class="shot phone" src="assets/img/cameli-mobile.jpg" alt="Landing de Librería Cameli en el celular" loading="lazy">
+        </div>
+        <div>
+          <span class="kind">Landing page · HTML/CSS</span>
+          <h3>Librería Cameli</h3>
+          <p class="client">Librería escolar, de oficina y regalería en Villa Constitución, Santa Fe.</p>
+          <p>El negocio no tenía sitio, logo ni fotos, y su Instagram estaba quieto desde 2018. Relevé la ficha de Google Maps, las reseñas y el Instagram, y armé una landing con estética de cuaderno escolar pensada para que la gente consulte y pida por WhatsApp.</p>
+          <ul>
+            <li>Respondí a las críticas de las reseñas ("no muestran precios") con consultas de precio y stock por WhatsApp.</li>
+            <li>"Mandanos la lista del cole y te la preparamos": un servicio pensado para la temporada escolar.</li>
+            <li>Sin imágenes: todos los dibujos son SVG dentro del HTML, así que carga al instante.</li>
+            <li>Un solo archivo, sin frameworks; revisada en escritorio y en celular de 375 px.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS vanilla</span><span class="chip">SVG</span><span class="chip">Netlify</span>
+          </div>
+          <span class="status"><i></i>Primera versión terminada</span>
+          <div class="links">
+            <a class="btn primary" href="demos/libreria-cameli/" target="_blank" rel="noopener">Ver la landing ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">03.</span><h2>Cómo trabajo</h2></div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">01 / relevar</span><h4>Entender el negocio</h4><p>Empiezo por el pedido, el local y sus clientes: reseñas, redes y cómo trabajan hoy.</p></div>
+        <div class="step reveal"><span class="n">02 / dividir</span><h4>Etapas cortas</h4><p>Cada proyecto se arma en etapas que se prueban y se aprueban antes de seguir.</p></div>
+        <div class="step reveal"><span class="n">03 / probar</span><h4>Tests y seguridad</h4><p>Reglas de negocio con tests, validación en el servidor y revisión de seguridad.</p></div>
+        <div class="step reveal"><span class="n">04 / documentar</span><h4>Todo por escrito</h4><p>Bitácora, decisiones técnicas con su motivo y una nota por etapa, en Obsidian.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <span class="tag">04. ¿Hablamos?</span>
+      <h2>¿Tenés un proyecto en mente?</h2>
+      <p>Si tu negocio necesita un sistema, turnos online o una página, escribime y lo charlamos.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:gianlucagm208@gmail.com">gianlucagm208@gmail.com</a>
+        <a class="btn" href="https://github.com/Patcherr" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/gianluca-pasquinelli-aa2590237/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Patcher</span>
+    <span>Hecho a mano · HTML, CSS y JS</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+
+<script>
+  // Ampliar capturas
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  function openLightbox(src, alt) { lbImg.src = src; lbImg.alt = alt || ''; lb.classList.add('open'); }
+  document.querySelectorAll('.shot').forEach(img => img.addEventListener('click', () => openLightbox(img.src, img.alt)));
+  document.querySelectorAll('[data-lightbox]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLightbox(a.href, a.textContent); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Librería Cameli · Escolar, oficina y regalería en Villa Constitución</title>
+  <meta name="description" content="Librería Cameli: artículos escolares, de oficina y regalería en Av. San Martín 867, Villa Constitución, Santa Fe. Pedí por WhatsApp.">
+  <meta name="theme-color" content="#2b4fa2">
+  <meta property="og:title" content="Librería Cameli · Villa Constitución">
+  <meta property="og:description" content="Escolar, oficina y regalería. Mandanos tu lista por WhatsApp y te la preparamos.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232b4fa2'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia' font-style='italic'%3EC%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* Azul tomado del logo de Instagram */
+      --azul: #2b4fa2;
+      --azul-oscuro: #1a2f66;
+      --azul-claro: #e8eefb;
+      /* Colores de los útiles que aparecen en las fotos */
+      --amarillo: #ffc83d;
+      --rosa: #ff5fa2;
+      --verde: #22b597;
+      --naranja: #ff8a3d;
+      /* Papel */
+      --papel: #fffaf0;
+      --tinta: #1d2333;
+      --gris: #5b6275;
+      --linea: #dfe6f5;
+      --radio: 18px;
+      --sombra: 0 10px 30px rgba(26, 47, 102, .12);
+      --wa: #1fa855;
+      --wa-hover: #188a45;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--tinta);
+      background: var(--papel);
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--azul); }
+    h1, h2, h3 { font-family: "Fredoka", "Nunito", sans-serif; line-height: 1.15; margin: 0 0 .5em; color: var(--azul-oscuro); }
+    .contenedor { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+    .manuscrita { font-family: "Caveat", cursive; font-weight: 700; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .85rem 1.4rem; border-radius: 999px;
+      font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem;
+      text-decoration: none; border: 2px solid transparent;
+      transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 6px 18px rgba(31, 168, 85, .35); }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-borde { border-color: var(--azul); color: var(--azul); background: #fff; }
+    .btn-borde:hover { background: var(--azul-claro); }
+    .btn svg { width: 1.3em; height: 1.3em; flex: none; }
+
+    /* ---------- Encabezado ---------- */
+    .encabezado {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 250, 240, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--linea);
+    }
+    .encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+    .marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--azul-oscuro); }
+    .logo {
+      width: 52px; height: 52px; border-radius: 50%; flex: none;
+      background: radial-gradient(circle at 30% 25%, #4a6fc4, var(--azul) 60%, var(--azul-oscuro));
+      display: grid; place-items: center; position: relative; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(43, 79, 162, .35);
+    }
+    .logo::before { /* la "ola" blanca del logo */
+      content: ""; position: absolute; width: 140%; height: 60%; left: -20%; top: -18%;
+      border-radius: 50%; border-bottom: 5px solid rgba(255, 255, 255, .85);
+    }
+    .logo span { font-family: "Pacifico", cursive; color: #fff; font-size: 1.05rem; margin-top: .55rem; }
+    .marca-texto { line-height: 1.05; }
+    .marca-texto small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); font-weight: 700; }
+    .marca-texto strong { font-family: "Pacifico", cursive; font-weight: 400; font-size: 1.45rem; color: var(--azul); }
+    .nav { display: flex; align-items: center; gap: 1.4rem; }
+    .nav a:not(.btn) { text-decoration: none; color: var(--tinta); font-weight: 700; }
+    .nav a:not(.btn):hover { color: var(--azul); }
+    .nav .btn { padding: .6rem 1.1rem; font-size: .98rem; }
+    @media (max-width: 820px) { .nav a:not(.btn) { display: none; } }
+    @media (max-width: 420px) { .nav .btn span { display: none; } .nav .btn { padding: .6rem; } }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(3rem, 7vw, 6rem) 0 clamp(3.5rem, 8vw, 7rem);
+      /* hoja de cuaderno rayada */
+      background:
+        linear-gradient(90deg, transparent 0 calc(2.5rem - 1px), rgba(255, 95, 162, .35) calc(2.5rem - 1px) calc(2.5rem + 1px), transparent calc(2.5rem + 1px)),
+        repeating-linear-gradient(180deg, transparent 0 33px, var(--linea) 33px 34px),
+        var(--papel);
+    }
+    .hero .contenedor { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+    .etiqueta {
+      display: inline-block; background: var(--amarillo); color: var(--azul-oscuro);
+      padding: .25rem .9rem; border-radius: 6px; transform: rotate(-2deg);
+      font-family: "Caveat", cursive; font-weight: 700; font-size: 1.35rem; margin-bottom: 1rem;
+      box-shadow: 2px 3px 0 rgba(0, 0, 0, .08);
+    }
+    .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); }
+    .hero h1 .resaltado { position: relative; isolation: isolate; white-space: nowrap; color: var(--azul); }
+    .hero h1 .resaltado::after {
+      content: ""; position: absolute; left: -2%; right: -2%; bottom: .05em; height: .32em;
+      background: var(--amarillo); opacity: .7; z-index: -1; border-radius: 4px; transform: rotate(-1deg);
+    }
+    .hero p.bajada { font-size: 1.2rem; color: var(--gris); max-width: 34rem; margin: 0 0 1.8rem; }
+    .acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .datos-rapidos { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.8rem; color: var(--gris); font-weight: 600; font-size: .98rem; }
+    .datos-rapidos span { display: inline-flex; align-items: center; gap: .4rem; }
+    .datos-rapidos svg { width: 1.1em; height: 1.1em; color: var(--azul); }
+
+    .collage { position: relative; aspect-ratio: 1 / 1; max-width: 440px; margin-inline: auto; width: 100%; }
+    .postit {
+      position: absolute; padding: 1.1rem 1.2rem; width: 52%;
+      font-family: "Caveat", cursive; font-size: 1.55rem; font-weight: 700; line-height: 1.15;
+      box-shadow: 4px 8px 18px rgba(0, 0, 0, .12);
+    }
+    .postit::before { /* cinta */
+      content: ""; position: absolute; top: -12px; left: 50%; width: 70px; height: 24px; translate: -50% 0;
+      background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .05);
+    }
+    .postit-1 { background: var(--amarillo); top: 4%; left: 2%; transform: rotate(-6deg); color: var(--azul-oscuro); }
+    .postit-2 { background: var(--rosa); top: 30%; right: 0; transform: rotate(5deg); color: #fff; }
+    .postit-3 { background: #7fe0c8; bottom: 4%; left: 12%; transform: rotate(-2deg); color: var(--azul-oscuro); }
+    .doodle { position: absolute; }
+    .doodle-lapiz { width: 62%; bottom: 30%; left: -6%; transform: rotate(-28deg); }
+    .doodle-clip { width: 13%; top: 0; right: 14%; transform: rotate(18deg); }
+    .doodle-estrella { width: 12%; bottom: 8%; right: 8%; }
+
+    /* ---------- Secciones ---------- */
+    section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .titulo-seccion { text-align: center; max-width: 42rem; margin: 0 auto 2.8rem; }
+    .titulo-seccion .manuscrita { color: var(--rosa); font-size: 1.6rem; display: block; margin-bottom: .2rem; }
+    .titulo-seccion h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+    .titulo-seccion p { color: var(--gris); margin: 0; }
+
+    /* Rubros */
+    .rubros { background: #fff; }
+    .tarjetas { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.4rem; }
+    .tarjeta {
+      position: relative; border-radius: var(--radio); padding: 1.8rem 1.6rem 1.6rem;
+      background: var(--papel); border: 2px solid var(--linea);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+    .tarjeta .icono { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 1rem; }
+    .tarjeta .icono svg { width: 36px; height: 36px; }
+    .tarjeta h3 { font-size: 1.55rem; }
+    .tarjeta p { color: var(--gris); margin: 0 0 1rem; }
+    .tarjeta ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tarjeta li { background: #fff; border: 1px solid var(--linea); border-radius: 999px; padding: .2rem .7rem; font-size: .9rem; font-weight: 600; }
+    .tarjeta-escolar { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .tarjeta-escolar h3, .tarjeta-escolar p { color: #fff; }
+    .tarjeta-escolar p { opacity: .9; }
+    .tarjeta-escolar li { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .25); color: #fff; }
+    .tarjeta-escolar .icono { background: var(--amarillo); }
+    .sello {
+      position: absolute; top: -14px; right: 18px; background: var(--rosa); color: #fff;
+      font-family: "Caveat", cursive; font-size: 1.3rem; font-weight: 700; padding: .1rem .8rem; border-radius: 8px; transform: rotate(4deg);
+    }
+    .tarjeta-oficina .icono { background: var(--azul-claro); color: var(--azul); }
+    .tarjeta-regalo .icono { background: #ffe3ef; color: var(--rosa); }
+
+    .muchas-cosas { margin-top: 2.6rem; text-align: center; }
+    .muchas-cosas p { font-family: "Caveat", cursive; font-size: 1.6rem; font-weight: 700; color: var(--azul-oscuro); margin: 0 0 1rem; }
+    .cinta-items { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+    .cinta-items span { padding: .35rem .9rem; border-radius: 999px; font-weight: 700; font-size: .92rem; }
+    .cinta-items span:nth-child(5n+1) { background: #fff3cc; color: #8a6200; }
+    .cinta-items span:nth-child(5n+2) { background: #ffe3ef; color: #b0245f; }
+    .cinta-items span:nth-child(5n+3) { background: #d8f5ee; color: #0f7a64; }
+    .cinta-items span:nth-child(5n+4) { background: var(--azul-claro); color: var(--azul); }
+    .cinta-items span:nth-child(5n+5) { background: #ffe7d6; color: #b4530f; }
+
+    /* Lista escolar */
+    .lista {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .lista::before, .lista::after { content: ""; position: absolute; border-radius: 50%; opacity: .12; }
+    .lista::before { width: 420px; height: 420px; background: var(--amarillo); top: -160px; right: -120px; }
+    .lista::after { width: 300px; height: 300px; background: var(--rosa); bottom: -150px; left: -100px; }
+    .lista .contenedor { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .lista h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.7rem); }
+    .lista .manuscrita { color: var(--amarillo); font-size: 1.6rem; display: block; }
+    .lista p { opacity: .92; font-size: 1.1rem; }
+    .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: paso; }
+    .pasos li {
+      counter-increment: paso; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: var(--radio); padding: 1.1rem 1.2rem 1.1rem 4.2rem; position: relative;
+    }
+    .pasos li::before {
+      content: counter(paso); position: absolute; left: 1.1rem; top: 50%; translate: 0 -50%;
+      width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--amarillo); color: var(--azul-oscuro);
+      display: grid; place-items: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.2rem;
+    }
+    .pasos strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1.15rem; }
+    .pasos span { opacity: .85; font-size: .98rem; }
+    .lista .btn-wa { margin-top: 1.4rem; }
+
+    /* Por qué */
+    .razones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .razon { text-align: center; padding: 1.6rem 1.2rem; }
+    .razon .circulo { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 1rem; display: grid; place-items: center; }
+    .razon .circulo svg { width: 38px; height: 38px; }
+    .razon:nth-child(1) .circulo { background: #fff3cc; color: #b98500; }
+    .razon:nth-child(2) .circulo { background: #d8f5ee; color: var(--verde); }
+    .razon:nth-child(3) .circulo { background: #ffe3ef; color: var(--rosa); }
+    .razon h3 { font-size: 1.35rem; }
+    .razon p { color: var(--gris); margin: 0; }
+    .cita {
+      max-width: 40rem; margin: 2.6rem auto 0; text-align: center;
+      font-family: "Caveat", cursive; font-size: 1.9rem; font-weight: 700; color: var(--azul-oscuro); line-height: 1.2;
+    }
+    .cita small { display: block; font-family: "Nunito", sans-serif; font-size: .9rem; font-weight: 600; color: var(--gris); margin-top: .5rem; }
+
+    /* Visitanos */
+    .visita { background: #fff; }
+    .visita .contenedor { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2.4rem; align-items: stretch; }
+    .ficha { background: var(--papel); border: 2px solid var(--linea); border-radius: var(--radio); padding: 2rem; }
+    .ficha h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+    .ficha dl { margin: 1.4rem 0 1.6rem; display: grid; gap: 1.1rem; }
+    .ficha dt { font-weight: 800; color: var(--azul-oscuro); display: flex; align-items: center; gap: .5rem; }
+    .ficha dt svg { width: 1.2em; height: 1.2em; color: var(--azul); }
+    .ficha dd { margin: .15rem 0 0 1.7rem; color: var(--gris); }
+    .ficha dd a { font-weight: 700; }
+    .mapa { border-radius: var(--radio); overflow: hidden; border: 2px solid var(--linea); min-height: 380px; background: var(--azul-claro); }
+    .mapa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+
+    /* Pie */
+    .pie { background: var(--azul-oscuro); color: rgba(255, 255, 255, .85); padding: 2.6rem 0 6rem; }
+    .pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; }
+    .pie .marca-texto strong { color: #fff; }
+    .pie .marca-texto small { color: rgba(255, 255, 255, .7); }
+    .pie a { color: #fff; }
+    .redes { display: flex; gap: .7rem; }
+    .redes a {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .12); transition: background .15s;
+    }
+    .redes a:hover { background: rgba(255, 255, 255, .25); }
+    .redes svg { width: 22px; height: 22px; }
+    .pie p { margin: 0; font-size: .92rem; }
+
+    /* WhatsApp flotante */
+    .wa-flotante {
+      position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 30;
+      width: 62px; height: 62px; border-radius: 50%; background: var(--wa); color: #fff;
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+      transition: transform .15s, background .15s;
+    }
+    .wa-flotante:hover { transform: scale(1.07); background: var(--wa-hover); }
+    .wa-flotante svg { width: 34px; height: 34px; }
+    .wa-flotante::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--wa);
+      animation: pulso 2.2s ease-out infinite;
+    }
+    @keyframes pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(1.5); opacity: 0; } }
+
+    /* Aparición suave */
+    .aparecer { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .aparecer.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .aparecer { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero .contenedor, .lista .contenedor, .visita .contenedor { grid-template-columns: 1fr; }
+      .collage { max-width: 360px; }
+      .tarjetas { grid-template-columns: 1fr 1fr; }
+      .tarjeta-escolar { grid-column: 1 / -1; }
+      .razones { grid-template-columns: 1fr; gap: .4rem; }
+    }
+    @media (max-width: 1240px) {
+      /* sin margen rosa cuando el texto le queda encima */
+      .hero { background:
+        repeating-linear-gradient(180deg, transparent 0 33px, var(--linea) 33px 34px), var(--papel); }
+    }
+    @media (max-width: 600px) {
+      .tarjetas { grid-template-columns: 1fr; }
+      .acciones .btn { flex: 1 1 100%; justify-content: center; }
+      .ficha { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Íconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.08 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="#inicio" aria-label="Librería Cameli, ir al inicio">
+        <div class="logo" aria-hidden="true"><span>C</span></div>
+        <div class="marca-texto"><small>Librería</small><strong>Cameli</strong></div>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#rubros">Qué vendemos</a>
+        <a href="#lista">Lista escolar</a>
+        <a href="#visitanos">Dónde estamos</a>
+        <a class="btn btn-wa js-wa" href="https://wa.me/5493402447259" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg><span>Escribinos</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="contenedor">
+        <div>
+          <span class="etiqueta">Villa Constitución · Santa Fe</span>
+          <h1 id="titulo-hero">La librería de <span class="resaltado">muchísimas cosas</span></h1>
+          <p class="bajada">Útiles escolares, artículos de oficina y regalería en un solo lugar, sobre Av. San Martín. Consultá stock y precios por WhatsApp y retirá en el local.</p>
+          <div class="acciones">
+            <a class="btn btn-wa js-wa" data-msg="¡Hola Librería Cameli! Quería hacer una consulta." href="https://wa.me/5493402447259" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp
+            </a>
+            <a class="btn btn-borde" href="https://maps.app.goo.gl/dEmYnBF9JejdNkwC7" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar
+            </a>
+          </div>
+          <div class="datos-rapidos">
+            <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Av. San Martín 867</span>
+            <span><svg aria-hidden="true"><use href="#i-tel"/></svg>03400 47-4208</span>
+          </div>
+        </div>
+
+        <div class="collage" aria-hidden="true">
+          <div class="postit postit-1">Mochilas, carpetas y cuadernos</div>
+          <div class="postit postit-2">Agendas y regalos lindos</div>
+          <div class="postit postit-3">Todo para la oficina</div>
+          <!-- lápiz -->
+          <svg class="doodle doodle-lapiz" viewBox="0 0 300 40">
+            <rect x="40" y="6" width="200" height="28" rx="3" fill="#ffc83d"/>
+            <rect x="40" y="6" width="200" height="9" fill="#ffd970"/>
+            <rect x="240" y="6" width="26" height="28" fill="#cfd6e6"/>
+            <rect x="266" y="6" width="26" height="28" rx="6" fill="#ff5fa2"/>
+            <path d="M40 6 L4 20 L40 34 Z" fill="#f3d2a2"/>
+            <path d="M16 15.3 L4 20 L16 24.7 Z" fill="#1d2333"/>
+          </svg>
+          <!-- clip -->
+          <svg class="doodle doodle-clip" viewBox="0 0 30 80" fill="none" stroke="#2b4fa2" stroke-width="4" stroke-linecap="round">
+            <path d="M22 20 V62 a8 8 0 0 1-16 0 V14 a6 6 0 0 1 12 0 V56"/>
+          </svg>
+          <!-- estrella -->
+          <svg class="doodle doodle-estrella" viewBox="0 0 24 24"><path fill="#22b597" d="M12 2l2.9 6.5 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.7z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUBROS -->
+    <section class="rubros" id="rubros" aria-labelledby="titulo-rubros">
+      <div class="contenedor">
+        <div class="titulo-seccion aparecer">
+          <span class="manuscrita">¿Qué vas a encontrar?</span>
+          <h2 id="titulo-rubros">Escolar, oficina y regalería</h2>
+          <p>Si es de librería, lo más probable es que lo tengamos. Y si no, te lo conseguimos.</p>
+        </div>
+
+        <div class="tarjetas">
+          <article class="tarjeta tarjeta-escolar aparecer">
+            <span class="sello">¡Lo que más sale!</span>
+            <div class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a2f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8 7h8M8 11h6"/></svg>
+            </div>
+            <h3>Escolar</h3>
+            <p>Desde el jardín hasta la facu: todo para arrancar las clases y para el día a día.</p>
+            <ul>
+              <li>Mochilas</li><li>Cuadernos</li><li>Carpetas</li><li>Repuestos</li><li>Cartucheras</li>
+              <li>Lápices y colores</li><li>Fibras</li><li>Geometría</li><li>Manualidades</li><li>Forros y etiquetas</li>
+            </ul>
+          </article>
+
+          <article class="tarjeta tarjeta-oficina aparecer">
+            <div class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+            </div>
+            <h3>Oficina</h3>
+            <p>Lo que necesitás para el trabajo, el comercio o la casa.</p>
+            <ul>
+              <li>Resmas</li><li>Biblioratos</li><li>Abrochadoras</li><li>Post-it</li><li>Sobres</li><li>Lapiceras</li>
+            </ul>
+          </article>
+
+          <article class="tarjeta tarjeta-regalo aparecer">
+            <div class="icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            </div>
+            <h3>Regalería</h3>
+            <p>Un detalle para cumpleaños, el Día del Maestro o porque sí.</p>
+            <ul>
+              <li>Agendas</li><li>Libretas</li><li>Tazas</li><li>Peluches</li><li>Papel de regalo</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="muchas-cosas aparecer">
+          <p>…y muchísimas cosas más:</p>
+          <div class="cinta-items">
+            <span>Cartulinas</span><span>Afiches</span><span>Goma Eva</span><span>Plasticola</span><span>Témperas</span>
+            <span>Pinceles</span><span>Calculadoras</span><span>Mapas</span><span>Fotocopias</span><span>Tijeras</span>
+            <span>Cintas</span><span>Marcadores</span><span>Resaltadores</span><span>Broches</span><span>Washi tape</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA ESCOLAR -->
+    <section class="lista" id="lista" aria-labelledby="titulo-lista">
+      <div class="contenedor">
+        <div class="aparecer">
+          <span class="manuscrita">Sin vueltas</span>
+          <h2 id="titulo-lista">Mandanos la lista del cole y te la preparamos</h2>
+          <p>Sacale una foto a la lista de útiles, mandala por WhatsApp y te avisamos cuándo está lista para retirar. Te ahorrás la fila y las vueltas.</p>
+          <a class="btn btn-wa js-wa" data-msg="¡Hola Librería Cameli! Les quiero mandar la lista de útiles escolares para que me la preparen." href="https://wa.me/5493402447259" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar mi lista
+          </a>
+        </div>
+        <ol class="pasos aparecer">
+          <li><strong>Sacá una foto a la lista</strong><span>La que te dio la escuela, o escrita a mano.</span></li>
+          <li><strong>Mandala por WhatsApp</strong><span>Al 3402 44-7259. Te respondemos con el presupuesto.</span></li>
+          <li><strong>Retirá en el local</strong><span>Av. San Martín 867. Te avisamos cuando esté todo listo.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- POR QUÉ -->
+    <section aria-labelledby="titulo-porque">
+      <div class="contenedor">
+        <div class="titulo-seccion aparecer">
+          <span class="manuscrita">La librería del barrio</span>
+          <h2 id="titulo-porque">¿Por qué Cameli?</h2>
+        </div>
+        <div class="razones">
+          <div class="razon aparecer">
+            <div class="circulo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <h3>Atención personalizada</h3>
+            <p>Te atiende el dueño, que conoce cada producto y te ayuda a encontrar lo que buscás.</p>
+          </div>
+          <div class="razon aparecer">
+            <div class="circulo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>
+            <h3>Buen surtido</h3>
+            <p>Escolar, oficina y regalería: muchísimas cosas en un solo lugar.</p>
+          </div>
+          <div class="razon aparecer">
+            <div class="circulo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg></div>
+            <h3>Precios accesibles</h3>
+            <p>Consultá por WhatsApp antes de venir y sabé cuánto vas a gastar.</p>
+          </div>
+        </div>
+        <blockquote class="cita aparecer">
+          “Buen surtido de mercaderías, buena atención al público y precios accesibles.”
+          <small>Opinión de un cliente en Google Maps</small>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- VISITANOS -->
+    <section class="visita" id="visitanos" aria-labelledby="titulo-visita">
+      <div class="contenedor">
+        <div class="ficha aparecer">
+          <span class="manuscrita" style="color:var(--rosa);font-size:1.6rem">Te esperamos</span>
+          <h2 id="titulo-visita">Visitanos</h2>
+          <dl>
+            <div>
+              <dt><svg aria-hidden="true"><use href="#i-pin"/></svg>Dirección</dt>
+              <dd>Av. San Martín 867, Villa Constitución, Santa Fe</dd>
+            </div>
+            <div>
+              <dt><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</dt>
+              <dd><a class="js-wa" href="https://wa.me/5493402447259" target="_blank" rel="noopener">3402 44-7259</a></dd>
+            </div>
+            <div>
+              <dt><svg aria-hidden="true"><use href="#i-tel"/></svg>Teléfono del local</dt>
+              <dd><a href="tel:+543400474208">03400 47-4208</a></dd>
+            </div>
+            <div>
+              <dt><svg aria-hidden="true"><use href="#i-reloj"/></svg>Horarios</dt>
+              <!-- PENDIENTE: cargar los horarios reales del local -->
+              <dd>Consultá los horarios por WhatsApp.</dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn btn-wa js-wa" href="https://wa.me/5493402447259" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribinos</a>
+            <a class="btn btn-borde" href="https://maps.app.goo.gl/dEmYnBF9JejdNkwC7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Abrir en Maps</a>
+          </div>
+        </div>
+        <div class="mapa aparecer">
+          <iframe title="Mapa: Librería Cameli, Av. San Martín 867, Villa Constitución"
+            src="https://maps.google.com/maps?q=Librer%C3%ADa%20Cameli%2C%20Av.%20San%20Mart%C3%ADn%20867%2C%20Villa%20Constituci%C3%B3n%2C%20Santa%20Fe&z=17&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="marca">
+        <div class="logo" aria-hidden="true"><span>C</span></div>
+        <div class="marca-texto"><small>Librería</small><strong>Cameli</strong></div>
+      </div>
+      <p>Av. San Martín 867 · Villa Constitución, Santa Fe</p>
+      <div class="redes">
+        <a class="js-wa" href="https://wa.me/5493402447259" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        <a href="https://www.instagram.com/libreriacameli/" target="_blank" rel="noopener" aria-label="Instagram @libreriacameli"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="tel:+543400474208" aria-label="Llamar al local"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+      </div>
+    </div>
+    <div class="contenedor" style="margin-top:1.4rem">
+      <p>© <span id="anio">2026</span> Librería Cameli</p>
+    </div>
+  </footer>
+
+  <a class="wa-flotante js-wa" href="https://wa.me/5493402447259" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <script>
+    // Número de WhatsApp en un solo lugar
+    const WHATSAPP = "5493402447259";
+    const MENSAJE_POR_DEFECTO = "¡Hola Librería Cameli! Quería hacer una consulta.";
+    document.querySelectorAll(".js-wa").forEach((a) => {
+      const msg = a.dataset.msg || MENSAJE_POR_DEFECTO;
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    });
+
+    document.getElementById("anio").textContent = new Date().getFullYear();
+
+    // Aparición suave al hacer scroll
+    const elementos = document.querySelectorAll(".aparecer");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      elementos.forEach((el) => obs.observe(el));
+    } else {
+      elementos.forEach((el) => el.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
